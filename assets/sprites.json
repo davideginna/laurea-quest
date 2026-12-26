@@ -484,6 +484,36 @@
     "w": 122,
     "h": 98
   },
+  "hero-occhiali-corsa1": {
+    "src": "assets/hero-occhiali-corsa1.png",
+    "w": 161,
+    "h": 125
+  },
+  "hero-occhiali-corsa2": {
+    "src": "assets/hero-occhiali-corsa2.png",
+    "w": 161,
+    "h": 125
+  },
+  "hero-occhiali-corsa3": {
+    "src": "assets/hero-occhiali-corsa3.png",
+    "w": 161,
+    "h": 125
+  },
+  "hero-occhiali-corsa4": {
+    "src": "assets/hero-occhiali-corsa4.png",
+    "w": 161,
+    "h": 125
+  },
+  "hero-occhiali-corsa5": {
+    "src": "assets/hero-occhiali-corsa5.png",
+    "w": 161,
+    "h": 125
+  },
+  "hero-occhiali-corsa6": {
+    "src": "assets/hero-occhiali-corsa6.png",
+    "w": 161,
+    "h": 125
+  },
   "hero-occhiali-idle": {
     "src": "assets/hero-occhiali-idle.png",
     "w": 71,
@@ -508,6 +538,36 @@
     "src": "assets/hero-occhiali-throw.png",
     "w": 118,
     "h": 116
+  },
+  "hero-ricci-corsa1": {
+    "src": "assets/hero-ricci-corsa1.png",
+    "w": 127,
+    "h": 128
+  },
+  "hero-ricci-corsa2": {
+    "src": "assets/hero-ricci-corsa2.png",
+    "w": 127,
+    "h": 128
+  },
+  "hero-ricci-corsa3": {
+    "src": "assets/hero-ricci-corsa3.png",
+    "w": 127,
+    "h": 128
+  },
+  "hero-ricci-corsa4": {
+    "src": "assets/hero-ricci-corsa4.png",
+    "w": 127,
+    "h": 128
+  },
+  "hero-ricci-corsa5": {
+    "src": "assets/hero-ricci-corsa5.png",
+    "w": 127,
+    "h": 128
+  },
+  "hero-ricci-corsa6": {
+    "src": "assets/hero-ricci-corsa6.png",
+    "w": 127,
+    "h": 128
   },
   "hero-ricci-idle": {
     "src": "assets/hero-ricci-idle.png",

@@ -11,11 +11,12 @@ import { drawCalm } from './calm.js';
 import { createDarkness } from './darkness.js';
 import { drawLamps, drawStartSign, findLampPositions } from './decorations.js';
 import { drawDevices } from './devices.js';
-import { FRIEND_HEARTS, HERO_BUBBLES, PARTY_FIREWORK, WALL_DUST } from './effectCatalogue.js';
+import { FRIEND_HEARTS, HERO_BUBBLES, LANDING_DUST, PARTY_FIREWORK, STEP_DUST, WALL_DUST } from './effectCatalogue.js';
 import { createEffects } from './effects.js';
 import { drawEnemies, drawHazards } from './enemies.js';
 import { drawFriend } from './friend.js';
 import { drawHero } from './hero.js';
+import { createHeroMotion } from './heroMotion.js';
 import { drawCheckpoint, drawGoals } from './landmarks.js';
 import { drawLava } from './lava.js';
 import { drawNpc } from './npc.js';
@@ -35,6 +36,7 @@ const MAX_PIXEL_RATIO = 2;
 const MAX_FRAME_SECONDS = 0.05;
 // Scoppi ripetuti finché dura uno stato del mondo, con l'intervallo in secondi.
 const REPEATED_BURSTS = [
+  { burst: STEP_DUST, interval: 0.16, isOn: isRunningOnGround, place: heelOf },
   { burst: HERO_BUBBLES, interval: 0.45, isOn: ({ level }) => level.water, place: mouthOf },
   { burst: WALL_DUST, interval: 0.07, isOn: ({ player }) => Boolean(player.wallSide), place: wallContactOf },
   { burst: FRIEND_HEARTS, interval: 0.09, isOn: ({ friend }) => Boolean(friend), place: friendHeadOf },
@@ -45,6 +47,7 @@ export function createRenderer(canvas, sprites) {
   const ctx = canvas.getContext('2d');
   const effects = createEffects();
   const darkness = createDarkness();
+  const readHeroMotion = createHeroMotion();
   let ambience = null;
   let currentWorld = null;
   let currentRun = null;
@@ -124,7 +127,9 @@ export function createRenderer(canvas, sprites) {
     drawProjectiles(ctx, sprites, world);
     drawEnemyShots(ctx, sprites, world);
     drawFriend(ctx, sprites, world, run);
-    drawHero(ctx, sprites, world, run);
+    const { squash, hasLanded } = readHeroMotion(world);
+    if (hasLanded && !world.level.water) effects.addBurst(LANDING_DUST, feetOf(world));
+    drawHero(ctx, sprites, world, run, squash);
   }
 
   function addRepeatedBursts(world, seconds) {
@@ -145,6 +150,18 @@ export function createRenderer(canvas, sprites) {
 
   resize();
   return { draw, drawEvents, resize };
+}
+
+function isRunningOnGround({ level, player }) {
+  return !level.water && player.onGround && player.pose === 'run';
+}
+
+function feetOf({ player }) {
+  return { x: player.x + player.w / 2, y: player.y + player.h - 3 };
+}
+
+function heelOf({ player }) {
+  return { x: player.x + player.w / 2 - player.facing * 18, y: player.y + player.h - 4 };
 }
 
 function mouthOf({ player }) {

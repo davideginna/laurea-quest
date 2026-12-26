@@ -69,6 +69,8 @@ export const WAVES = {
 // Questi non nascono da un evento: li chiede il renderer a intervalli finché dura lo stato.
 export const HERO_BUBBLES = { count: 2, colours: ['#c4f4ff', '#ffffff'], speed: 24, life: 1.1, size: 5, gravity: -130, spread: 12 };
 
+export const STEP_DUST = { count: 2, colours: ['#ffffff', '#d8d2c4'], speed: 35, life: 0.35, size: 5, gravity: -30, spread: 6 };
+export const LANDING_DUST = { count: 14, colours: ['#ffffff', '#d8d2c4'], speed: 120, life: 0.4, size: 6, gravity: 160, lift: 30, spread: 16 };
 export const WALL_DUST = { count: 2, colours: ['#ffffff', '#d8d2c4'], speed: 40, life: 0.45, size: 5, gravity: -50, spread: 6 };
 export const FRIEND_HEARTS = { count: 2, colours: ['#ff4b7a', '#ff9ab8'], speed: 60, life: 0.9, size: 12, gravity: -120, spread: 26, shape: 'heart' };
 export const PARTY_FIREWORK = { count: 30, colours: CONFETTI, speed: 230, life: 1.3, size: 6, gravity: 130 };
